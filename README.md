@@ -6,11 +6,11 @@
 
 | 用途 | 下载与操作 |
 | --- | --- |
-| 离线演示，无需安装 | 下载 [DocLoop-offline.zip](https://github.com/Qaaaaar/DocLoop/releases/download/v1.0.0/DocLoop-offline.zip)，解压后用桌面 Chrome 或 Edge 打开 HTML |
-| 运行完整工程或重训 | 获取本仓库 [v1.0.0 源码](https://github.com/Qaaaaar/DocLoop/tree/v1.0.0)，再将 [DocLoop-assets.zip](https://github.com/Qaaaaar/DocLoop/releases/download/v1.0.0/DocLoop-assets.zip) 解压到含 `src` 的根目录，保留内部目录结构 |
+| 离线演示，无需安装 | 已获得 `DocLoop-offline.zip` 的组员可解压后用桌面 Chrome 或 Edge 打开 HTML |
+| 运行完整工程或重训 | 克隆本仓库，将课程组提供的 `DocLoop-assets.zip` 解压到含 `src` 的根目录，保留内部目录结构 |
 | 查阅实验 | [三轮账本](results/ledger.csv) · [标注计时](results/annotation/README.md) · [答辩演示与复核](答辩演示与补测.md) · [离线版源码](offline/) |
 
-两个压缩包独立使用。附件只对有仓库访问权的账号开放，下载后可与 [发布文件摘要](RELEASE.sha256) 核对。请勿公开转发课程数据。
+公开仓库提供源码、实验结果和版本清单。资源包和离线网页均含课程作业图像，不随源码公开分发。两个压缩包可独立使用，已获授权的组员可用[文件摘要](RELEASE.sha256)校验文件。请勿公开转发课程数据。
 
 ### 离线演示
 

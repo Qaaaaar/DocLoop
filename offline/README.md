@@ -1,6 +1,6 @@
 # DocLoop 浏览器离线版
 
-从 [Releases](https://github.com/Qaaaaar/DocLoop/releases/latest) 下载 DocLoop-offline.zip 并解压，打开其中的 HTML。该文件包含七组真实 ONNX 权重、ONNX Runtime Web 1.22.0 的 WebAssembly 后端、OCR 字典、计时页和重放用的锁定数据。前端代码不会向远端发送请求，支持本地文件直接加载。
+已获得课程离线包的组员可解压 `DocLoop-offline.zip`，打开其中的 HTML。该文件包含七组真实 ONNX 权重、ONNX Runtime Web 1.22.0 的 WebAssembly 后端、OCR 字典、计时页和重放用的锁定数据。前端代码不会向远端发送请求，支持本地文件直接加载。
 
 ## 工程结构
 
