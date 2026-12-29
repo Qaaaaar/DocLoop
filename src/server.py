@@ -1,14 +1,25 @@
 """仅监听环回地址。预测、路由切换和本地发件箱分离，标注服务停机也可上报。"""
 from studio import *
+import review_queue
 from runtime import *
 import uuid,datetime,sqlite3,threading,re
 from flask import Flask,request,send_file,send_from_directory,jsonify,abort
 from PIL import Image,ImageOps
 import io
+from functools import lru_cache
 app=Flask(__name__,static_folder=None);app.config['MAX_CONTENT_LENGTH']=14*1024*1024
 LOCK=threading.RLock();priority={'漏检':90,'错框':70,'误检':60,'转写错误':50,'其他':30}
 plan=read(D/'plan.json');pool=plan['batches'][0][:12]
 restricted={sha(D/'images'/f'{i}.jpg') for i in plan['val']+plan['test']}
+# 作业库和计时实验各用各的清单。A–D 沿用答辩脚本中的顺序。
+aliases = dict(zip((pool[j] for j in (1, 0, 3, 4)), 'ABCD'))
+groups = {i: group for group, pages in enumerate([plan['cold'], *plan['batches']]) for i in pages}
+allowed = set(plan['train']) - set(plan['val']) - set(plan['test'])
+if allowed != set(groups) or not aliases.keys() <= allowed:
+    raise RuntimeError('作业库与划分清单不一致，请检查 data/plan.json')
+examples = list(aliases) + sorted(allowed - aliases.keys(), key=int)
+catalog = [dict(id=i, alias=aliases.get(i, ''), group=groups[i]) for i in examples]
+
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def db():
     con=sqlite3.connect(STATE/'queue.db',timeout=15);con.row_factory=sqlite3.Row
@@ -46,29 +57,36 @@ def counts():
 def snap(sid):
     if not re.fullmatch('[0-9a-f]{32}',sid):abort(400)
     return read(STATE/'snapshots'/f'{sid}.json')
-def task_sync():
+def task_sync(event=None):
+    # 单条校正仅触及当前任务。手动同步时也读取平台已完成的后续修订。
     with LOCK,db() as c:
-        rows=c.execute('select * from reports where done=0 order by priority desc,created').fetchall()
-        if not rows:return
+        rows=c.execute('select * from reports where (? is null or id=?) order by done,priority desc,created',(event,event)).fetchall()
+        if not rows:return True
         pid=project('feedback')
+        ok=True
         for r in rows:
-            if r['task']:
-                a=api('GET',f"/api/tasks/{r['task']}/")
-                if any(not b.get('was_cancelled') for b in a['annotations']):
-                    c.execute('update reports set done=1 where id=?',(r['id'],))
+            s=snap(r['snap']);key=s['hash'];tid=r['task']
+            if not tid:
+                existing=api('GET',f'/api/projects/{pid}/export?exportType=JSON&download_all_tasks=true')
+                same=next((x['id'] for x in existing if x['data'].get('event')==r['id'] and x['data'].get('snapshot')==r['snap']),None)
+                data={'image':f'{WEB}/asset/{key}','key':key,'event':r['id'],'snapshot':r['snap'],
+                      'note':f"{r['kind']} · 优先级 {r['priority']} · 校正 {r['fix'] or '未填'}"}
+                tid=same or batch(pid,[dict(data=data,predictions=[prediction(s['boxes'],s['w'],s['h'],s['model'])])])[0]
+                c.execute('update reports set task=? where id=?',(tid,r['id']));c.commit()
+            if not review_queue.reconcile(c,r,s,pid,tid,now()):ok=False
+            c.commit()
+        return ok
+def syncsafe(event=None):
+    # 平台有时在写入后返回 5xx。重新查找事件与快照，再决定是否需要创建。
+    for attempt in range(2):
+        try:return task_sync(event)
+        except (OSError,ValueError,RuntimeError,KeyError,requests.RequestException) as e:
+            if attempt==0 and isinstance(e,RuntimeError) and str(e).startswith('LS 5'):
+                time.sleep(.5)
                 continue
-            s=snap(r['snap']);key=s['hash']
-            # 发件箱按内容与错误类别建立唯一标识，远端超时后先核对再重发。
-            existing=api('GET',f'/api/projects/{pid}/export?exportType=JSON&download_all_tasks=true')
-            same=next((x['id'] for x in existing if x['data'].get('event')==r['id'] and x['data'].get('snapshot')==r['snap']),None)
-            data={'image':f'{WEB}/asset/{key}','key':key,'event':r['id'],'snapshot':r['snap'],
-                  'note':f"{r['kind']} · 优先级 {r['priority']} · 校正 {r['fix'] or '未填'}"}
-            tid=same or batch(pid,[dict(data=data,predictions=[prediction(s['boxes'],s['w'],s['h'],s['model'])])])[0]
-            c.execute('update reports set task=? where id=?',(tid,r['id']));c.commit()
-def syncsafe():
-    try:task_sync();return True
-    except (OSError,ValueError,RuntimeError,requests.RequestException) as e:
-        print('Label Studio 暂不可用',type(e).__name__,flush=True);return False
+            print('Label Studio 同步未完成',type(e).__name__,flush=True)
+            return False
+review_queue.install(app,db,LOCK,snap,now,syncsafe)
 @app.after_request
 def cors(resp):
     if request.path.startswith(('/asset/','/sample/')):resp.headers['Access-Control-Allow-Origin']=API
@@ -83,8 +101,26 @@ def home():return send_from_directory(ROOT/'web','index.html')
 def study():return send_from_directory(ROOT/'web','study.html')
 @app.get('/sample/<i>')
 def sample(i):
-    if i not in plan['train']:abort(404)
+    if i not in allowed:abort(404)
     return send_file(D/'images'/f'{i}.jpg')
+# 缩略图按需生成，只缓存在本机内存中。
+@lru_cache(maxsize=160)
+def preview_bytes(i):
+    buf = io.BytesIO()
+    with Image.open(D / 'images' / f'{i}.jpg') as page:
+        page.thumbnail((210, 240))
+        page.convert('RGB').save(buf, format='JPEG', quality=78)
+    return buf.getvalue()
+
+@app.get('/thumb/<i>')
+def thumb(i):
+    if i not in allowed:
+        abort(404)
+    response = send_file(io.BytesIO(preview_bytes(i)), mimetype='image/jpeg', max_age=3600)
+    response.cache_control.public = False
+    response.cache_control.private = True
+    return response
+
 @app.get('/asset/<i>')
 def asset(i):
     if not re.fullmatch('[0-9a-f]{64}',i):abort(404)
@@ -92,9 +128,9 @@ def asset(i):
 @app.get('/api/status')
 def status():
     pid=STATE/'feedback_project.json'
-    with db() as c:rows=[dict(r) for r in c.execute('select kind,priority,task,votes,done from reports order by created desc limit 8')]
+    with db() as c:rows=[dict(r) for r in c.execute('select id,rowid as no,kind,priority,task,votes,done from reports order by done,priority desc,created desc limit 8')]
     return jsonify(**route,**counts(),queue=rows,versions={k:r['val'] for k,r in sorted(available().items()) if r['passed']},
-        annotation=API+(f"/projects/{read(pid)['id']}/data" if pid.exists() else ''),examples=[pool[j] for j in (1,0,3,4)])
+        annotation=API+(f"/projects/{read(pid)['id']}/data" if pid.exists() else ''),examples=examples,catalog=catalog)
 @app.post('/api/deploy')
 def switch():
     v=request.json.get('model')
@@ -116,29 +152,24 @@ def recognize():
         except Exception:return {'error':'请上传可解码的图像，最多 2500 万像素'},400
     else:
         i=request.json['sample']
-        if i not in plan['train']:abort(400)
+        if i not in allowed:abort(400)
         raw=(D/'images'/f'{i}.jpg').read_bytes();a=getim(i)
     key=hashlib.sha256(a.tobytes()+str(a.shape).encode()).hexdigest()
     (STATE/'original').mkdir(exist_ok=True);(STATE/'original'/hashlib.sha256(raw).hexdigest()).write_bytes(raw)
     imwrite(STATE/'images'/f'{key}.jpg',a)
-    with LOCK:obj=live;meta=route.copy()
+    # 同一批次锁定部署编号，其他窗口切换模型时不混入新版本结果。
+    with LOCK:
+        obj=live;meta=route.copy()
+        if request.is_json and request.json.get('deployment', meta['deployment']) != meta['deployment']:
+            return {'error':'模型已切换，本批已停止，请刷新后重新识别'},409
     tic=time.perf_counter();out=obj.predict(a)
     x=dict(**meta,hash=key,raw_sha=hashlib.sha256(raw).hexdigest(),id=uuid.uuid4().hex,created=now(),
            w=a.shape[1],h=a.shape[0],boxes=out,ms=round(1000*(time.perf_counter()-tic),1))
+    if 'image' not in request.files:x['sample']=i
     write(STATE/'snapshots'/(x['id']+'.json'),x)
     return jsonify(x)
-@app.post('/predict')
-def backend():
-    # 批量预标注协议只接收受控数据键，绝不抓取任务提供的任意 URL。
-    with LOCK:obj=live
-    result=[]
-    for t in request.json['tasks']:
-        key=str(t['data']['key'])
-        if key in plan['train']:im=getim(key)
-        elif re.fullmatch('[0-9a-f]{64}',key):im=imread(STATE/'images'/f'{key}.jpg')
-        else:abort(400)
-        result.append(prediction(obj.predict(im),im.shape[1],im.shape[0],obj.v))
-    return jsonify(results=result)
+import ml_connect
+ml_connect.install(app,lambda:live,allowed,snap)
 @app.get('/health')
 def health():return {'status':'UP','model_version':live.v}
 @app.post('/setup')
@@ -151,12 +182,13 @@ def feedback():
     with LOCK,db() as c:
         new=c.execute('insert or ignore into votes values (?,?,?,?)',(p['id'],kind,fix,now())).rowcount
         if kind!='正确' and new:
+            c.execute('insert or ignore into vote_link values(?,?,?)',(p['id'],kind,eid))
             c.execute("""insert into reports(id,snap,hash,kind,fix,priority,created) values(?,?,?,?,?,?,?)
             on conflict(id) do update set votes=votes+1,priority=min(100,priority+3),fix=case when excluded.fix!='' then excluded.fix else fix end,done=0,task=case when done=1 then null else task end,snap=case when done=1 then excluded.snap else snap end""",
             (eid,p['id'],s['hash'],kind,fix,priority[kind],now()))
-    ok=syncsafe() if kind!='正确' else True
+    ok=syncsafe(eid) if kind!='正确' else True
     with db() as c:r=c.execute('select task from reports where id=?',(eid,)).fetchone()
-    return jsonify(synced=ok,task=r['task'] if r else None,duplicate=not new,**counts())
+    return jsonify(event=eid if kind!='正确' else None,synced=ok,task=r['task'] if r else None,duplicate=not new,**counts())
 @app.post('/api/sync')
 def sync():return jsonify(synced=syncsafe(),**counts())
 @app.get('/api/study/<int:j>')

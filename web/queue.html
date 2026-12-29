@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回流队列 · DocLoop</title>
+<style>
+:root{--ink:#122e35;--soft:#5e7778;--green:#007663;--line:#d8e3e1}
+*{box-sizing:border-box}body{margin:0;background:#eff4f2;color:var(--ink);font:14px/1.6 "Microsoft YaHei",sans-serif}
+header{background:#103733;color:white}nav,main{max-width:1530px;margin:auto;padding:0 3%}
+nav,.row,.brand,.bar,.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav,.bar,.head{justify-content:space-between}
+nav{min-height:68px;padding-block:10px}.brand{font:bold 23px Arial;letter-spacing:-.6px}
+.logo{border:2px solid #78e2bd;width:27px;height:30px;border-radius:5px;position:relative}.logo:after{content:"";position:absolute;left:4px;right:4px;top:7px;height:6px;border-block:2px solid #78e2bd}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}nav a{color:#d9f2e8}nav .row{gap:20px}nav strong{color:#98e7c4}
+h1{font-size:25px;letter-spacing:1px;margin:0}h2{font-size:16px;margin:0}small,.muted{color:var(--soft);font-size:13px}
+.bar{margin:19px 0}.panel{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.head{padding:14px 16px;border-bottom:1px solid var(--line)}.pad{padding:15px}
+button,select,input,.btn{font:inherit;border:1px solid #cbdad7;background:white;color:var(--ink);padding:8px 12px;border-radius:7px;max-width:100%}
+button,select,.btn{cursor:pointer}button:hover,.btn:hover{border-color:var(--green);color:var(--green);text-decoration:none}
+button:disabled,select:disabled,input:disabled{opacity:.46;cursor:default}
+.primary,.primary:hover{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:minmax(225px, .82fr) minmax(360px,1.9fr) minmax(300px,1.1fr);gap:16px;align-items:start}
+.stack{display:grid;gap:14px;min-width:0}
+.tag{display:inline-block;background:#e3f4ed;color:var(--green);padding:2px 9px;font-size:12px;border-radius:12px}
+.amber{background:#fff3df;color:#925408}.tiny{font-size:13px;padding:5px 9px}
+#filters{display:flex;gap:4px;padding:12px 12px 0}#filters button{flex:1;border:0;white-space:nowrap}
+#filters .active{background:#e3f4ed;color:var(--green);font-weight:bold}
+#list{max-height:calc(100vh - 346px);min-height:200px;overflow:auto}
+.item{border-radius:0;border:0;border-left:3px solid transparent;border-top:1px solid #ebf0ee;width:100%;padding:14px;text-align:left;display:grid;gap:7px}
+.item.active{background:#eef8f4;border-left-color:var(--green)}.item .row{justify-content:space-between;gap:5px}
+#search,#saveQ,#newText,#boxTarget{width:100%}#newText{font:18px Consolas,monospace}
+.doc{display:flex;align-items:center;justify-content:center;background:#dfe9e6 radial-gradient(#bfd1cc 1px,transparent 1px) 0 0/14px 14px;
+height:clamp(430px,calc(100vh - 324px),1000px);padding:12px}
+canvas{max-width:100%;max-height:100%;touch-action:none;box-shadow:0 4px 20px #142e3728;cursor:crosshair}
+#details{max-height:150px;overflow:auto;margin-top:10px;display:grid;gap:8px}
+.note{background:#f4f7f6;padding:9px 12px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere}
+#qMsg,#alert{color:var(--green);font-size:13px}#qMsg{min-height:20px}#alert:not(:empty){background:#e1f3ec;border:1px solid #b6dfd1;padding:8px 14px;border-radius:8px;margin-bottom:12px}
+#qEmpty{grid-column:2/-1;text-align:center;padding:70px 10px}.danger{color:#a04420}
+[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus,select:focus{outline:2px solid #008572;outline-offset:2px}
+@media(max-width:1040px){.grid{grid-template-columns:minmax(0,1.3fr) minmax(285px,1fr)}.aside{grid-column:1/-1}#list{display:flex;max-height:none;min-height:0}#list button{width:240px;flex:none}#qEmpty{grid-column:1/-1}.aside .head{display:none}.aside .pad{padding:8px 12px}#filters{max-width:360px}}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.doc{height:460px}.bar{margin:12px 0}nav .row{gap:10px;font-size:13px}.brand{font-size:19px}.row{gap:6px}h1{font-size:22px}}
+</style></head>
+<body>
+<header><nav><div class="brand"><i class="logo"></i>DocLoop</div><div class="row">
+<a href="/">作业复核</a><strong>回流队列</strong><a href="/study">标注计时</a><a href="#" id="ls" target="_blank" rel="noopener">Label Studio ↗</a></div></nav></header>
+<main>
+<div class="bar"><div><h1>回流队列</h1><div class="muted" id="stats">正在读取本机记录…</div></div>
+<div class="row"><button id="sync">同步队列</button><a class="btn" href="/api/queue/export.json" download>导出标注任务</a></div></div>
+<div role="status" id="alert"></div>
+<div class="grid">
+<section class="panel aside">
+<div class="head"><h2>反馈任务</h2><small>按优先级排序</small></div>
+<div id="filters"><button data-type="all" class="tiny active">全部</button><button data-type="todo" class="tiny">待处理</button><button data-type="done" class="tiny">已完成</button></div>
+<div class="pad"><input type="search" id="search" placeholder="搜索任务号、类型、模型" aria-label="搜索任务"></div>
+<div id="list"></div></section>
+<div id="qEmpty" class="panel" hidden>暂无回流任务</div>
+<section class="panel" id="sheet" hidden>
+<div class="head"><h2 id="picTitle">作业原图</h2><div class="row"><button class="tiny" id="undo">撤销</button><button class="tiny danger" id="del">删除框</button><button class="tiny" id="restore">恢复预测</button></div></div>
+<div class="doc"><canvas id="edit" hidden></canvas><span id="waitPic">读取中…</span></div>
+<div class="pad muted">点选框修改转写，拖动框可移动，拖动右下角可缩放。在空白处拖动可补框。</div>
+</section>
+<div id="inspector" class="stack" hidden>
+<section class="panel"><div class="head"><h2 id="title">任务详情</h2><span id="flag" class="tag"></span></div>
+<div class="pad"><div id="snapshot" class="muted"></div><div id="details"></div>
+<div class="row" style="margin-top:12px"><a id="origin" download>下载原图</a><a target="_blank" id="lsTask" rel="noopener">打开平台任务 ↗</a></div></div></section>
+<section class="panel"><div class="head"><h2>校正算式</h2><span id="meta" class="tag"></span></div>
+<div class="pad stack"><select id="boxTarget" aria-label="选择检测框"></select>
+<label>算式转写<input id="newText" maxlength="256" placeholder="先选择或绘制算式框" autocomplete="off"></label>
+<div class="muted">反馈说明仅供参考。请核对整页后保存，原始预测快照将保留。</div>
+<button class="primary" id="saveQ">保存校正并完成</button>
+<button class="tiny" id="resolve" hidden>重新载入平台标注</button>
+<div id="qMsg" role="status"></div></div></section>
+</div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id), txt=(id,value)=>$(id).textContent=value;
+const listen=(id,fn)=>$(id).onclick=fn;
+let dirty=false, currentTask=null, rows=[], filter='all', studio='', state={tab:'queue',busy:false};
+async function api(path,body){
+ const response=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+ const obj=await response.json().catch(()=>({}));
+ if(!response.ok)throw Error(obj.error||'无法处理请求，请重新同步或检查本机服务。');
+ return obj;
+}
+function renderCanvas(c,img,boxes,sel,editing=false){
+  c.hidden=false;const g=c.getContext('2d');
+  if(c.width!==img.naturalWidth||c.height!==img.naturalHeight){c.width=img.naturalWidth;c.height=img.naturalHeight}
+  g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0);
+  boxes.forEach(({xyxy:[x,y,r,b]},j)=>{
+    const a=j===sel,u=Math.max(1,c.width/410);g.lineWidth=a?2*u:u;g.strokeStyle=a?'#f4a000':'#008370';
+    g.strokeRect(x,y,r-x,b-y);
+    if(a){g.fillStyle='#ffcd313b';g.fillRect(x,y,r-x,b-y);
+      if(editing){const n=Math.max(7,10*c.width/Math.max(1,c.clientWidth));g.fillStyle='#ec8d00';g.fillRect(r-n/2,b-n/2,n,n)}}
+  })
+}
+function point(c,e){
+  const r=c.getBoundingClientRect();return [Math.max(0,Math.min(c.width,(e.clientX-r.left)*c.width/r.width)),Math.max(0,Math.min(c.height,(e.clientY-r.top)*c.height/r.height))]
+}
+const hit=(bs,x,y)=>bs.findIndex(({xyxy:[l,t,r,b]})=>x>=l&&x<=r&&y>=t&&y<=b);
+// 队列校正和计时实验共用画框工具。正在编辑的框与原始快照分离。
+const canvas=$('edit'),ed={img:null,boxes:[],sel:-1,undo:[],drag:null,ready:false};
+function editorMessage(v){$('edit').hidden=true;$('waitPic').hidden=false;txt('waitPic',v);ed.ready=false;ed.img=null;ed.sel=-1;ed.boxes=[];ed.drag=null;ed.undo=[];paintEdit()}
+function beginEdit(img,boxes,sel){
+  ed.img=img;ed.boxes=structuredClone(boxes);ed.ready=true;ed.sel=sel<boxes.length?sel:-1;ed.undo=[];ed.drag=null;$('waitPic').hidden=true;dirty=false;paintEdit()
+}
+function paintEdit(live=false){
+  if(ed.img)renderCanvas(canvas,ed.img,ed.boxes,ed.sel,true);
+  if(live)return;
+  txt('picTitle',ed.img?'作业原图  ·  '+ed.boxes.length+' 框':'作业原图');
+  $('del').disabled=!ed.ready||ed.sel<0;$('undo').disabled=!ed.ready||!ed.undo.length;
+  if(state.tab==='queue'){
+    txt('qMsg',dirty?'尚未保存':'');
+    $('boxTarget').replaceChildren(new Option('未选中算式框','-1'),...ed.boxes.map((b,i)=>new Option('第 '+(i+1)+' 框  ·  '+(b.text||'空转写'),i)));
+    $('boxTarget').value=ed.sel;$('newText').disabled=ed.sel<0||!ed.ready;
+    $('newText').value=ed.boxes[ed.sel]?.text||'';
+  }
+}
+function capture(){ed.undo.push({boxes:structuredClone(ed.boxes),sel:ed.sel});if(ed.undo.length>80)ed.undo.shift()}
+canvas.onpointerdown=e=>{
+  if(!ed.ready||ed.drag||state.busy||e.button!==0)return;
+  canvas.setPointerCapture(e.pointerId);
+  const [x,y]=point(canvas,e),sel=ed.boxes[ed.sel],r=sel?.xyxy;
+  capture();
+  if(r&&Math.hypot(x-r[2],y-r[3])<14*canvas.width/canvas.clientWidth)ed.drag={mode:'size',x:r[0],y:r[1]};
+  else{
+    const k=hit(ed.boxes,x,y);
+    if(k<0){ed.sel=ed.boxes.length;ed.boxes.push({xyxy:[x,y,x,y],text:''});ed.drag={mode:'size',x,y,add:true}}
+    else{ed.sel=k;ed.drag={mode:'move',x,y,orig:[...ed.boxes[k].xyxy]}}
+  }
+  ed.drag.pid=e.pointerId;paintEdit()
+};
+canvas.onpointermove=e=>{
+ const d=ed.drag;if(!d||d.pid!==e.pointerId)return;
+ const [x,y]=point(canvas,e),b=ed.boxes[ed.sel];
+ if(d.mode==='size')b.xyxy=[Math.min(x,d.x),Math.min(y,d.y),Math.max(x,d.x),Math.max(y,d.y)];
+ else{
+  const [l,t,r,bottom]=d.orig,dx=Math.max(-l,Math.min(x-d.x,canvas.width-r)),dy=Math.max(-t,Math.min(y-d.y,canvas.height-bottom));
+  b.xyxy=[l+dx,t+dy,r+dx,bottom+dy]
+ }
+ d.changed=true;paintEdit(true)
+};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+ const d=ed.drag;if(!d||d.pid!==e.pointerId)return;
+ const [x,y,r,b]=ed.boxes[ed.sel].xyxy;
+ if(e.type==='pointercancel'||r-x<3||b-y<3){const old=ed.undo.pop();ed.boxes=old.boxes;ed.sel=d.add?-1:old.sel}
+ else if(!d.changed)ed.undo.pop();else dirty=true;
+ ed.drag=null;paintEdit()
+};
+listen('del',()=>{if(!ed.ready||ed.sel<0)return;capture();ed.boxes.splice(ed.sel,1);ed.sel=-1;dirty=true;paintEdit()});
+listen('undo',()=>{if(!ed.ready||!ed.undo.length)return;Object.assign(ed,ed.undo.pop());dirty=true;paintEdit()});
+$('newText').onfocus=()=>{if(ed.sel>=0)capture()};
+$('newText').oninput=()=>{if(ed.ready&&ed.sel>=0){ed.boxes[ed.sel].text=$('newText').value;dirty=true;$('boxTarget').selectedOptions[0].textContent='第 '+(ed.sel+1)+' 框 · '+$('newText').value;txt('qMsg','尚未保存')}};
+$('boxTarget').onchange=()=>{ed.sel=Number($('boxTarget').value);paintEdit()};
+function allowLeave(){return !dirty||confirm('当前校正尚未保存，确定离开吗？')}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+function lock(value){
+ state.busy=value;
+ for(const el of document.querySelectorAll('button,select,input'))el.disabled=value;
+ if(!value){$('saveQ').disabled=$('restore').disabled=!ed.ready;
+ $('undo').disabled=!ed.undo.length;$('del').disabled=$('newText').disabled=ed.sel<0}
+}
+async function work(fn){
+ if(state.busy||ed.drag)return;
+ lock(true);txt('alert','');
+ try{await fn()}catch(e){txt('alert',e.message)}finally{lock(false)}
+}
+function statusText(t){return t.done?'已完成':t.unsent?'校正待同步':t.task?'待处理':'待送达'}
+function showList(){
+ const q=$('search').value.trim().toLowerCase().replace(/^#/,'');
+ const items=rows.filter(t=>(filter==='all'||(filter==='done')===!!t.done)&&
+  [t.no,t.task||'',t.kind,t.model,t.sample||'',t.fix].some(v=>String(v).toLowerCase().includes(q)));
+ $('list').replaceChildren();
+ if(!items.length){const p=document.createElement('div');p.className='muted pad';p.textContent='没有匹配的任务';$('list').append(p)}
+ for(const t of items){
+  const el=document.createElement('button');el.className='item'+(t.id===currentTask?.id?' active':'');
+  el.innerHTML='<div class="row"><b></b><span class="tag"></span></div><small></small><small></small>';
+  el.querySelector('b').textContent='#'+t.no+' · '+t.kind;
+  const badge=el.querySelector('span');badge.textContent=statusText(t);badge.classList.toggle('amber',!t.done);
+  const line=el.querySelectorAll('small');
+  line[0].textContent='优先级 '+t.priority+'  ·  '+t.votes+' 次反馈  ·  '+t.model;
+  line[1].textContent=(t.task?'平台 #'+t.task:'本机暂存')+'  ·  '+new Date(t.created).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  el.onclick=()=>{if(t.id!==currentTask?.id&&allowLeave())work(()=>openTask(t.id))};
+  $('list').append(el)
+ }
+}
+$('search').oninput=showList;
+for(const b of document.querySelectorAll('[data-type]'))b.onclick=()=>{
+ filter=b.dataset.type;for(const f of document.querySelectorAll('[data-type]'))f.classList.toggle('active',f===b);
+ showList()
+};
+async function openTask(id){
+ const t=await api('queue/'+id),s=t.snapshot;
+ currentTask=t;dirty=false;showList();
+ history.replaceState(null,'','/queue?event='+id);
+ $('qEmpty').hidden=true;$('sheet').hidden=$('inspector').hidden=false;
+ editorMessage('正在读取图像…');txt('title','#'+t.no+' · '+t.kind);txt('flag',statusText(t));
+ $('flag').classList.toggle('amber',!t.done);txt('meta','优先级 '+t.priority);
+ txt('snapshot',(s.sample?'作业 #'+s.sample+' · ':'')+s.model+' / '+s.dataset+' · 快照 '+s.id.slice(0,8));
+ $('origin').href='/api/queue/'+id+'/original';$('lsTask').hidden=!t.task;$('lsTask').href=studio+'?task='+t.task;
+ $('details').replaceChildren();
+ for(const v of t.notes){
+  const line=document.createElement('div');line.className='note';
+  const meta=document.createElement('small');
+  meta.textContent=v.model+' · '+new Date(v.created).toLocaleString('zh-CN')+(v.snap===t.snap?' · 本页快照':'');
+  line.append(meta,document.createElement('br'),v.fix||'整页 · 未填写改正文本');$('details').append(line)
+ }
+ $('resolve').hidden=!t.unsent||!t.task;
+ txt('saveQ',t.done?'更新已完成的校正':'保存校正并完成');
+ const pic=new Image();pic.src='/asset/'+s.hash;
+ try{await pic.decode()}catch{editorMessage('原图读取失败，请检查本机数据。');return}
+ const match=t.notes.find(v=>v.snap===t.snap)?.fix.match(/^第(\d+)框/);
+ beginEdit(pic,t.edit??s.boxes,t.edit||!match?-1:Number(match[1])-1);
+ if(t.unsent)txt('qMsg','本地校正已保存。请先同步队列，如平台已有其他标注可选择载入。');
+}
+async function refresh(id){
+ const data=await api('queue');studio=data.studio;$('ls').href=studio;rows=data.items;
+ const pending=rows.filter(t=>!t.done).length;
+ txt('stats',pending+' 条待处理 · '+(rows.length-pending)+' 条已完成 · '+rows.filter(t=>t.unsent||!t.task).length+' 条待同步');
+ if(!rows.length){
+  $('sheet').hidden=$('inspector').hidden=true;$('qEmpty').hidden=false;
+  txt('qEmpty','暂无回流任务。在作业复核页选择“标记有误并回流”即可创建任务。');showList();return
+ }
+ await openTask(rows.find(t=>t.id===id)?.id||rows[0].id);
+}
+function notifyHome(){try{localStorage.setItem('docloop-queue',String(Date.now()))}catch{}}
+listen('sync',()=>{
+ if(!allowLeave())return;
+ work(async()=>{
+  txt('alert','正在与 Label Studio 同步…');const r=await api('sync',{});
+  await refresh(currentTask?.id);notifyHome();
+  txt('alert',r.synced?'队列已同步。':'同步未完成。请检查标注服务或查看待同步任务是否存在其他修订。')
+ })
+});
+listen('restore',()=>{
+ if(!ed.ready||ed.drag)return;
+ capture();ed.boxes=structuredClone(currentTask.snapshot.boxes);ed.sel=-1;dirty=true;paintEdit()
+});
+async function save(acceptRemote=false){
+ if(!currentTask||!ed.ready||ed.drag)return;
+ if(acceptRemote&&!confirm('以平台最新标注为准，放弃当前待同步版本？'))return;
+ if(!acceptRemote&&!ed.boxes.length&&!confirm('整页没有任何检测框，仍确认提交空标注吗？'))return;
+ await work(async()=>{
+  const t=currentTask;
+  txt('qMsg','正在保存…');
+  const r=await api('queue/'+t.id,{snap:t.snap,revision:t.revision,boxes:ed.boxes,acceptRemote});
+  dirty=false;notifyHome();await refresh(t.id);
+  txt('alert',r.done?(acceptRemote?'已载入平台标注。':'已完成校正并同步到 Label Studio，原始预测快照已保留。'):
+      acceptRemote?'平台暂无有效标注，请重新复核。':'校正已保存到本机，等待同步。平台离线或有其他修订，请检查后重试。');
+ })
+}
+listen('saveQ',()=>save());listen('resolve',()=>save(true));
+work(()=>refresh(new URLSearchParams(location.search).get('event')));
+</script></body></html>
