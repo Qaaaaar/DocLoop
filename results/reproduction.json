@@ -1,0 +1,48 @@
+{
+  "version": "B0",
+  "dataset": "DB0",
+  "code_sha": "c07ca0a5faf49498cdb6852112a73a7a2cb806a99f8aabac3edb9f5d34c2fdd3",
+  "config_sha": "934e7580e02eb98c922202c4ce6a27d3453cfbb0650fb895e65e0ff179fffbfb",
+  "dataset_sha": "840b08eba92fcefc74ebb287fd0ec6866a2f984d4321d501638e65c82475b6d4",
+  "weights": {
+    "det.onnx": [
+      "dc2ec4f8ca6906f9d8017f1ed379c78c657b1d9d047b0e5fd6de916aab66159e",
+      "dc2ec4f8ca6906f9d8017f1ed379c78c657b1d9d047b0e5fd6de916aab66159e"
+    ],
+    "rec.onnx": [
+      "cb1e575be5f5bad23e48b7003c40dc9c27bfe9bb310155ca58cf08c05ad6fc12",
+      "cb1e575be5f5bad23e48b7003c40dc9c27bfe9bb310155ca58cf08c05ad6fc12"
+    ],
+    "ocr.pdparams": [
+      "6d30e05a9906a92f8a7a3621388454bb1b12b704400aa6d9adb8f4bfd4495148",
+      "6d30e05a9906a92f8a7a3621388454bb1b12b704400aa6d9adb8f4bfd4495148"
+    ],
+    "det.pt": [
+      "9472407304e0dc240148b2abccf16fd5be9ce9d5648525f3b8d36b1444b6ee71",
+      "9472407304e0dc240148b2abccf16fd5be9ce9d5648525f3b8d36b1444b6ee71"
+    ]
+  },
+  "detail_sha": [
+    "88e9180ee72181fa63757fddf0fba34f0cc0ff4d6cee04ae2f3ad3fd329b6e51",
+    "88e9180ee72181fa63757fddf0fba34f0cc0ff4d6cee04ae2f3ad3fd329b6e51"
+  ],
+  "metrics": {
+    "model": "B0",
+    "dataset": "DB0",
+    "map": 0.7479670011582185,
+    "miss": 342,
+    "fp": 568,
+    "tp": 1841,
+    "precision": 0.7642175176421752,
+    "recall": 0.8433348602840128,
+    "exact": 0.6157635467980296,
+    "cer": 0.059528487229862474,
+    "errors": {
+      "correct": 1250,
+      "digit": 623,
+      "other": 77,
+      "decimal": 80
+    },
+    "size_mb": 20.995858
+  }
+}

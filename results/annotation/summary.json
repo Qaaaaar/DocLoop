@@ -1,0 +1,185 @@
+{
+  "records_sha256": "b7c2f0f393a5de5c48b21e85ae742e4d21ae05756d04ef65b225b7b4a08a81b7",
+  "all_pairs": {
+    "manual": {
+      "pages": 12,
+      "total_s": 1261.92,
+      "mean_s": 105.16,
+      "median_s": 100.11,
+      "median_unrounded_s": 100.105,
+      "missed": 0,
+      "targets": 360,
+      "miss_pct": 0.0,
+      "extras": 3
+    },
+    "pre": {
+      "pages": 12,
+      "total_s": 1476.39,
+      "mean_s": 123.03,
+      "median_s": 39.79,
+      "median_unrounded_s": 39.79,
+      "missed": 0,
+      "targets": 360,
+      "miss_pct": 0.0,
+      "extras": 1
+    },
+    "pairs": 12,
+    "pre_faster": 9,
+    "pre_slower": 3,
+    "slower_ids": [
+      "379",
+      "284",
+      "236"
+    ],
+    "total_saved_s": -214.47,
+    "mean_saved_s": -17.87,
+    "median_paired_saved_s": 53.81,
+    "total_saved_pct": -17.0,
+    "b0_errors": 114,
+    "b0_errors_slower": 101,
+    "b0_miss": 39,
+    "b0_extra": 75,
+    "round1_intersection": {
+      "F1": {
+        "ids": [
+          "379",
+          "284",
+          "236"
+        ],
+        "slower_ids": [
+          "379",
+          "284",
+          "236"
+        ]
+      },
+      "R1": {
+        "ids": [
+          "221",
+          "284",
+          "236",
+          "13",
+          "73"
+        ],
+        "slower_ids": [
+          "284",
+          "236"
+        ]
+      }
+    }
+  },
+  "sensitivity": {
+    "manual": {
+      "pages": 11,
+      "total_s": 1151.35,
+      "mean_s": 104.67,
+      "median_s": 95.28,
+      "median_unrounded_s": 95.28,
+      "missed": 0,
+      "targets": 330,
+      "miss_pct": 0.0,
+      "extras": 3
+    },
+    "pre": {
+      "pages": 11,
+      "total_s": 791.01,
+      "mean_s": 71.91,
+      "median_s": 39.43,
+      "median_unrounded_s": 39.43,
+      "missed": 0,
+      "targets": 330,
+      "miss_pct": 0.0,
+      "extras": 1
+    },
+    "pairs": 11,
+    "pre_faster": 9,
+    "pre_slower": 2,
+    "slower_ids": [
+      "379",
+      "284"
+    ],
+    "total_saved_s": 360.34,
+    "mean_saved_s": 32.76,
+    "median_paired_saved_s": 59.03,
+    "total_saved_pct": 31.3,
+    "b0_errors": 89,
+    "b0_errors_slower": 76,
+    "b0_miss": 33,
+    "b0_extra": 56,
+    "round1_intersection": {
+      "F1": {
+        "ids": [
+          "379",
+          "284"
+        ],
+        "slower_ids": [
+          "379",
+          "284"
+        ]
+      },
+      "R1": {
+        "ids": [
+          "221",
+          "284",
+          "13",
+          "73"
+        ],
+        "slower_ids": [
+          "284"
+        ]
+      }
+    }
+  },
+  "excluded_in_sensitivity": [
+    "236"
+  ],
+  "per_person": {
+    "A01": {
+      "manual": {
+        "pages": 6,
+        "total_s": 525.72,
+        "mean_s": 87.62,
+        "median_s": 83.9,
+        "median_unrounded_s": 83.895,
+        "missed": 0,
+        "targets": 180,
+        "miss_pct": 0.0,
+        "extras": 3
+      },
+      "pre": {
+        "pages": 6,
+        "total_s": 920.75,
+        "mean_s": 153.46,
+        "median_s": 50.89,
+        "median_unrounded_s": 50.89,
+        "missed": 0,
+        "targets": 180,
+        "miss_pct": 0.0,
+        "extras": 0
+      }
+    },
+    "B01": {
+      "manual": {
+        "pages": 6,
+        "total_s": 736.2,
+        "mean_s": 122.7,
+        "median_s": 119.22,
+        "median_unrounded_s": 119.22,
+        "missed": 0,
+        "targets": 180,
+        "miss_pct": 0.0,
+        "extras": 0
+      },
+      "pre": {
+        "pages": 6,
+        "total_s": 555.64,
+        "mean_s": 92.61,
+        "median_s": 36.55,
+        "median_unrounded_s": 36.55,
+        "missed": 0,
+        "targets": 180,
+        "miss_pct": 0.0,
+        "extras": 1
+      }
+    }
+  }
+}

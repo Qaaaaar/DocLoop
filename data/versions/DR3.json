@@ -1,0 +1,613 @@
+{
+  "version": "DR3",
+  "parent": "DR2",
+  "pages": [
+    "24",
+    "214",
+    "64",
+    "88",
+    "201",
+    "11",
+    "63",
+    "182",
+    "155",
+    "197",
+    "164",
+    "9",
+    "21",
+    "154",
+    "327",
+    "53",
+    "236",
+    "163",
+    "273",
+    "78",
+    "153",
+    "13",
+    "284",
+    "322",
+    "73",
+    "221",
+    "459",
+    "431",
+    "429",
+    "579",
+    "592",
+    "523",
+    "200",
+    "61",
+    "414",
+    "139",
+    "91",
+    "86",
+    "19",
+    "285",
+    "326",
+    "159",
+    "110",
+    "465",
+    "572",
+    "437",
+    "547",
+    "519",
+    "316",
+    "352",
+    "2",
+    "172",
+    "194",
+    "303",
+    "6",
+    "58",
+    "339",
+    "57",
+    "113",
+    "504",
+    "126",
+    "515",
+    "528",
+    "433"
+  ],
+  "added": [
+    "316",
+    "352",
+    "2",
+    "172",
+    "194",
+    "303",
+    "6",
+    "58",
+    "339",
+    "57",
+    "113",
+    "504",
+    "126",
+    "515",
+    "528",
+    "433"
+  ],
+  "source": {
+    "course": 64,
+    "self": 0,
+    "public": 0,
+    "online": 0
+  },
+  "samples": [
+    {
+      "id": "24",
+      "image_sha": "35ecb201c1edd40369d4ad0a8a536262ed5953c8f56b80bfbc8c00d576696ecc",
+      "labels_sha": "c1dbd618837537410524b50527b5cd9554d72e403a8367c35138c730204763ac",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "214",
+      "image_sha": "fe89e67ac7d64ef989191e8ca6b75a3f75843665c0e1316a47528d85acf2d575",
+      "labels_sha": "8e8d9dc347e6b4c2ac0d2f073a154abb8d87aa885c4483039c9f124a0e92b40f",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "64",
+      "image_sha": "e3141973a72a0038062a91d1ea8390d4f0f3a707a37360fc12c4f4ef52d66f67",
+      "labels_sha": "7f246ffba95a2358dba0c92bad0be41856175e823201bf64623b9213bbf303de",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "88",
+      "image_sha": "5a071fbbe9d017ac35eeebb86ac81ea5c1d1e19af390c64126f6bb386c28404c",
+      "labels_sha": "e9e6a5ef9f19bdeda36aab27651632fe367aabf362481e1d5296002c689e9cc5",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "201",
+      "image_sha": "afe5f8636a02f75d036a827d819f0135b06aeeb4639995f7f7e202ee0977a7e9",
+      "labels_sha": "082981d14b1433d0ec2e4518fbac9e1b8e87f37e466b137461250cb1a296b7b5",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "11",
+      "image_sha": "69fe4de5380f17cab10068d2cdb54e917e51ff8dc1276a2368aecba9aedcee06",
+      "labels_sha": "6a84baac3a45bbd240ee8ba03762189afd9418bab9d07d0fffc376a57a1e4a1f",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "63",
+      "image_sha": "8abb429aede40fc1ba10ba08ca459ff263d3539a420f09056ee79fb5108b997e",
+      "labels_sha": "23d326249b1146be5bf0e4d985753b4a4cc380523135ab0740a5c2c39f7a14a0",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "182",
+      "image_sha": "155edf6e414a7d816940e9e3bd8169890387e25b5150d58bfce9594260629c31",
+      "labels_sha": "e5562b6bb54b473af2be483acb8af5a779c8a83bf9f55276d808989d3ab3e1eb",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "155",
+      "image_sha": "5cf69a2bbc2ddad7f999554fc5d4b178f502c9390f47bc84bff7c2327ac2f955",
+      "labels_sha": "2144f5857e99ad369ec27309f486b535ad81f0766abdc1f1bc338dd9c815536f",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "197",
+      "image_sha": "759ba7f10802d4759ebc4761f7600e49288276de8861c3ebbdc011b63f2be2d6",
+      "labels_sha": "0690e4fd3b00a72308e006c0605a62b4a12c8f4280c6363248f47cb5608a18e9",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "164",
+      "image_sha": "8546a92240617d79295ec016ef094be0b61f168cefab34e46816b96b4274b340",
+      "labels_sha": "a2253d9760749e5df32dbb102b9d012cbf9a54c62dcecbfea136dbd863533253",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "9",
+      "image_sha": "354ffa1df7af2724d3032b5781739e8b2e9f166dff62d22ced7da8759d1b4049",
+      "labels_sha": "05f411afeb6fb692c995a26466c2c76cf4794696cf8344eb47c38a6a2673e96e",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "21",
+      "image_sha": "86d74b95b658c3d2ca2ef49c9d4bdcb8d729aca104844c9b7730e75899308d8e",
+      "labels_sha": "9e55c866b056b12f90605885befeeb3e4898271b0b8b81749923b84f0b16cb8b",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "154",
+      "image_sha": "335d2324bc0a8170f0962164ffc5427662ef3aab0424c3ecb79b92d19b866bc6",
+      "labels_sha": "4fb53e70bb0d74663884d36f46025cfdd75f5bbdd7f3d3d31240a94632e3d9d3",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "327",
+      "image_sha": "7cf10d36eb6cef4511bd12efdb91f1b57fa476ce9a632aa93e542a834156208c",
+      "labels_sha": "05848457394a76b0c66d192922c071b9ec6d1762fa4ef43093212de5a8bc3bc1",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "53",
+      "image_sha": "3c58c4a0aeff84b7a62fb418d8b2928ddb1fcc4cb721da48fa9140c5c8b18960",
+      "labels_sha": "1ed78ddadc789b04dde24d8a885c41424e71d241f8b8e27c9bae50030c930257",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "236",
+      "image_sha": "94909b0094b374ebcaa95d671bb8a4ad9f545c1193a86efd9304c925db544318",
+      "labels_sha": "137d1273ddf369544f35bf021f496da2c2588f1b151840ec74738cf9cfde0ceb",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "163",
+      "image_sha": "6ae6ee9f4574b4ebd5c95ca19dada15e72675618a83d1ef9ef99c3dfafd403bd",
+      "labels_sha": "6d62ef580ce819bb4f7158b752070f9b5fab9b8ff3749906816e45f9d46eac59",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "273",
+      "image_sha": "0c87a0e1be3c86db00a58719a41a30ca7238ee3605806a8e71cf17353b97ec89",
+      "labels_sha": "4cfcce7918cf8a6b2dfd882b38a4353592ce0ab260ae9cdf6f243921d5315b4b",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "78",
+      "image_sha": "859a8a82507f8ae0fde60bc8bc321df9da02a055c0f79587fbafc5e64bcceb31",
+      "labels_sha": "e494a004daf855c81f5e3bee18987817e8eb408619b16b6f4b9087cb4cf0085b",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "153",
+      "image_sha": "1ffd4fc7fd19ae4c25df5a0570e2fe46c5311af193d54357edbd36a235509380",
+      "labels_sha": "c4b7fef972edd8a3002ccc41ec3732e2edbcb58d507bfcb6e5698e6f53d5436a",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "13",
+      "image_sha": "6100ddf4295fef36a7f2b84e61f85237925b2c6dba3fa29017568dd676b34749",
+      "labels_sha": "e1444366f211082eae9d45a3d753ecb9852ab804011717268e4a488db91ad513",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "284",
+      "image_sha": "29a79a75b86bedc883d3849e856420de0f01d5969c153475588907e2352c6c5c",
+      "labels_sha": "d2b6b9ef6da3f4b43dca25da1e3e2ea29f97e66c248dea69ae50ee8365a86436",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "322",
+      "image_sha": "47797050638917b9f9f16a52f5d4c2cf5606fc861b6fb34675a835fd97072132",
+      "labels_sha": "c6f25af89e2344e62ae53783efd2d04441cb2298131d919c045a49165d688e39",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "73",
+      "image_sha": "1c0443b5265e20d839b071f2f464c3f52bf6339f5293a094df93dc98fd653b8f",
+      "labels_sha": "945baf28385176d05f34a8f136712c85ee313d100714f60ad6611f2b5c9fd141",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "221",
+      "image_sha": "c1f84a43fa80813dd36542f6fde03990b85a983afcbf444de08a7ef88ff12706",
+      "labels_sha": "3772ae990077c7e91edb169eed4a51634c4380168099a58ea60b54d118e31dab",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "459",
+      "image_sha": "2e55f8140b0d5ff054628814d4a862e167fa7c4ad8e56e531229d5b2abd6466a",
+      "labels_sha": "75bacf85bc9cd92a001949d5107c3f16d78448f64b3eefe461d0f320e4c420ec",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "431",
+      "image_sha": "5795988d8fdca84a57bd0f8597edcb16c258c4a78f1be1f7d50209121438cf19",
+      "labels_sha": "fb8a1f6376bf673653ccff81db5d984728bc522c02c5f605de67e044639448e2",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "429",
+      "image_sha": "e6547ec0927fbedcf6d6d8e14442aafce2c911cddd8488ab57970f3722d10d8d",
+      "labels_sha": "e1a922a6712a764037906ab9a718ea6257633a2c81ffb2a55f8bbd108deb523b",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "579",
+      "image_sha": "ddc0eb203fdc6d3731526048187a1247a0adcf8e9799f6ee03b3b48d6d811dc8",
+      "labels_sha": "d7c1f647024ad033ce37eccb5b8be92385084a163ee4c8558e01c5ddae664c07",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "592",
+      "image_sha": "e54df60ef6efbddcb775904de52ed00c9f3154ef258de966dccae65c97a77d70",
+      "labels_sha": "933ee37141832959512bc5dcf29e2cca95b630673d48fbce22ab50c1c15233b3",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "523",
+      "image_sha": "830e29d67bc34ad085e465d3a53bc225e7caa120c6aec6350eded9609ba115ef",
+      "labels_sha": "75ebb15d389e69a23a12705ee3295293852b2b45e0cb0ffeeae4c1c9e8bf40cd",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "200",
+      "image_sha": "adf097a6d223935717a3a08aad2e8af6a24b48cf317fcdeb6435fb0be12d5472",
+      "labels_sha": "d74f9154e16c45ee4b3dbf4f6c4c5dbe190f1dae0ec3a0854064679ca3952de8",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "61",
+      "image_sha": "53f934400755807d74953836ca5e377bd25ac42ad8bd4e63d5f8cd9b4ec07591",
+      "labels_sha": "495ad6dacb66f36989d8ef69efd5c5cc03b6bea7dcaf6987929b2c00328b2bb1",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "414",
+      "image_sha": "b23470c0d9f12b5a9a818e1770db5450aa86cbd9f59b7326103d71b65096bead",
+      "labels_sha": "a14988fecdae6f46e67aa9785db7d6bed41e1e46ee70f15187ff12f40e69f010",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "139",
+      "image_sha": "5f54d29d9ebb874fcbd2529d1189c1671329ecfdcb0f71b5ad8ab976fa3e3cd2",
+      "labels_sha": "372dd981307f783eab853f86e425c30f0b3a5926d8c888c4c79fe555893e9eee",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "91",
+      "image_sha": "c222a95b9f06858d5674d0899cb6a38c41db7eaea9efa2ebb46ed9a312086844",
+      "labels_sha": "4574ba5e563edbc5bfe2eddc8ab780e1e2e7313bee97fe0616c21011c2dfa475",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "86",
+      "image_sha": "91b4bdd2e70c4ebe7775879bc0c0f57ef2e00447eba8579fd84916f9922b6deb",
+      "labels_sha": "b20890e19ddd3cf28462d60b2fabf0ba862e0175f7c1249351a93f98b9150726",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "19",
+      "image_sha": "a0f522489f7cce0a8398ea13f54a325fe07c948a2b4633994e1f748296510aec",
+      "labels_sha": "65c52ddfd86ac1033876d7a244c0d6907374eaa5c6076d79fef173058129dce8",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "285",
+      "image_sha": "0d551797e2ef806e55a4c2589e16b725f7382e6df8c3a25c39fd1f5762bd7bcd",
+      "labels_sha": "98755832c5d43fce55f3b8a7c3a3f96d75da57af18ac665cd5064c4e7a9ca9e1",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "326",
+      "image_sha": "604644078f4de4c270ec1a8ff42a4b1e074cf35a190226360847afd423b27579",
+      "labels_sha": "983a866d25ce711bd80351605e88a17e24bbf763a585d0b71e4632c923cc24ed",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "159",
+      "image_sha": "0e0e9a5e957692c5af0401792977d4770f0b3ebb5fd359d3564a2d8a8cb269d7",
+      "labels_sha": "4dfdf2bc571e6b50e42208db727c7e8d6ffb5d9a3d990b5769b0af43739bd69f",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "110",
+      "image_sha": "7270675a26b1226f9011ea2e6600dd8d3d2be2f534d6f36805c2337d7cea1aab",
+      "labels_sha": "26340e56344dd2bbb67be76f44f75b29e651869817ebd4a39e1cb2cfef5a39b4",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "465",
+      "image_sha": "a5760bcbfc493bf216797e5ba2b5d42255bec191e239366e96afd98559298bf2",
+      "labels_sha": "1dd51230ed5b74b71f622e198502266716aa5740579610a4744d9cebfea4be67",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "572",
+      "image_sha": "9e12d396dd8f9fb6b4a3a1a5f15ef64b9bfdf7726ef54eed90403d480ef76960",
+      "labels_sha": "9e7b40f2b6f2cb99379260f2f228a80f625cb8e94aa491b50187fd5c1685344c",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "437",
+      "image_sha": "da8d9c69ae3c58c4afcd8be61047cabf326618dbee6ba886d080a4d6dc27ef97",
+      "labels_sha": "7c11c217a39642761711f3d36c9b3ad01ad8ea8bf9a2e1c643509bc3fac21aa0",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "547",
+      "image_sha": "619c7d296c30e1d57311a407c4aa4d4035a52ef7f15f77182c9061605e50368d",
+      "labels_sha": "2f152c3fe23253716080efde786ad674c79ac6b9af5fbba9780de5b8657102b6",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "519",
+      "image_sha": "a0a3b995180b6f6443ac6f81f7815f672b79e9fadd1594a77bcf53eef7bb8131",
+      "labels_sha": "55a6837449b40e8e9353598573f7ee2c0ecf779775b2b61a32da96bbbce3ba3a",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "316",
+      "image_sha": "89c645260404a074650c6f3d78e45c854512c7e1d240500ce082afed96a061f4",
+      "labels_sha": "920f1c562b06c498320e7a88294d6c9250b42d41e922a719ca3c08947028ce34",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "352",
+      "image_sha": "4ff5e63ca495ccb21aaaeea7a4feeaf4f820598df5ef4a28e88df515df4e7b0e",
+      "labels_sha": "fd66290d702689dd29cea0248dca1b94f55727e64e7b6fa422b429eb946b93c3",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "2",
+      "image_sha": "6d67fc9146e690ab30a63ee969cf343fd6ae0a25cc21385898d8d85af3095e7b",
+      "labels_sha": "4dce430a98b57d06c3e0490f54da29d5b4a5dd13cea477b82e4f96d88d33bcc2",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "172",
+      "image_sha": "0ce81a6d2f8397f53e8d5a065df984f79b328875d0dea0eec1f659a34e7332f6",
+      "labels_sha": "20cf2de6ab1f91ee4c12001e1091acf4560d84f4b1c2904a0be32f3380dcc766",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "194",
+      "image_sha": "9d120b282f9af29a14182befdac51e8c29590b007ff237b0969d23b593ad61b0",
+      "labels_sha": "210f2c1f90cde48b5cecb3ff35c8e2aa5f4ee0974bd272eb463f0f09f41cf6c1",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "303",
+      "image_sha": "93eb3571a4f9ff6b8b8df94e332e5d353ab98e1ffbbf702c71bd730198f24edc",
+      "labels_sha": "ddf9ec90c930fa774877d7dcaea400b60eb75259e43e6cb71cb4cd2153fde05c",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "6",
+      "image_sha": "ac6900168cdb0f1f48b6816b5675920528ea53fd0e60545846696a8c8dd33c24",
+      "labels_sha": "c702e94386edddc6d936e570b9827bfa82e4a8a32df61b6629f54b7e4b222392",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "58",
+      "image_sha": "d94352b5f9fbb2781ad854a523dbacf2555bd16b5cd4ffa7156d35e9db1989e9",
+      "labels_sha": "b9ba6706b432518a50b4d6a18f7fc7fa8f3d647e12e3fd0a63d3f1abc3fdd118",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "339",
+      "image_sha": "0657ec8ed7a227d2928780a70e2710db47ea72940a488e888592dcb79fecc30f",
+      "labels_sha": "00e822540ac652d55b6eea7f051a64333000baa13ba280929390dcad518462fe",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "57",
+      "image_sha": "bfc5f159109419dce10831229d1c9f6f24f759c1e4f9f4d6aea0a994ab56e755",
+      "labels_sha": "b2c74c3d6f3171fb1b160420cf5de12814bf67fe6febd46abb45a18d24c87a3d",
+      "source": "course_lab3",
+      "boxes": 30,
+      "ocr": 24
+    },
+    {
+      "id": "113",
+      "image_sha": "97e32a2ef2fea52ab925eae0e07f7a97cd3363ad5d35943a998ce94eeae54971",
+      "labels_sha": "27f8f515b33591fd043edec92b0a6fe2e47d4236526c894c8e9108e86ae54617",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "504",
+      "image_sha": "d2b094b2e839cfc78f1fc1649cf87836c44cce96e9a951414e53dcebc65a7dfa",
+      "labels_sha": "427e7e69876626ee902ea77a84bc90ef5f3e20a78628b1d3c49a485ad9a37897",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "126",
+      "image_sha": "244bf9f6d639262a641b950339e7a164f00f84ce6c123dad6534582f9defa012",
+      "labels_sha": "fc04aa2e86a2f340cdc3f7ba40f1ce25a67e66cefffb3a83fd5d81985cd53482",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "515",
+      "image_sha": "7a68fcc159a9268669c7b7e6d089bfc0972b8f2e2eabffec9508bce8c83b59bd",
+      "labels_sha": "72651d37481b398b3568d034193832f44a94003f4803311e6e0de898a899d78f",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "528",
+      "image_sha": "2a9b893234110857c5cf0807d078b660a1e496b1d0d0d8181983b4ced094ff6c",
+      "labels_sha": "2517bef0c7cb6b351d41215602effdb2c5bcb920c331d8ba78619fb964db3af8",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    },
+    {
+      "id": "433",
+      "image_sha": "77f473cfeb17a23d0009788e0ac1200c85b2d54b60ce1adacca9e9dfa300847a",
+      "labels_sha": "8f0051cd4c65e78a98529daea6a057a5497d01b348575342a34d074a91916ad7",
+      "source": "course_lab3",
+      "boxes": 45,
+      "ocr": 24
+    }
+  ],
+  "boxes": 2190,
+  "ocr": 1536,
+  "manifest_hash": "a0acde33837bdc72df3c26894119bebaa3af97400dda531441568f6ba8bd526c",
+  "test_lock": "4bff4f09e49e1066f39f81cd0d96464202d63de52df42a97820d3fd7282f062e",
+  "plan": "1c7199f6c8e2515d7c1f8de5c9e8017fc00bc1f4b9a60f41a4080c73b1e8dbf3"
+}

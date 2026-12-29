@@ -1,0 +1,39 @@
+{
+  "model": "B0",
+  "dataset": "DB0",
+  "dataset_sha": "840b08eba92fcefc74ebb287fd0ec6866a2f984d4321d501638e65c82475b6d4",
+  "code": "c07ca0a5faf49498cdb6852112a73a7a2cb806a99f8aabac3edb9f5d34c2fdd3",
+  "config_sha": "934e7580e02eb98c922202c4ce6a27d3453cfbb0650fb895e65e0ff179fffbfb",
+  "init": {
+    "yolov8n.pt": {
+      "url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt",
+      "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+    },
+    "en_PP-OCRv3_rec_train/best_accuracy.pdparams": {
+      "url": "https://paddleocr.bj.bcebos.com/PP-OCRv3/english/en_PP-OCRv3_rec_train.tar",
+      "sha256": "ea1aa951d492533d33dd9536265e29a779f1a2b2798e68ebb82d2079e7554e7e"
+    }
+  },
+  "val": {
+    "map": 0.7498184234061336,
+    "miss": 356,
+    "fp": 671,
+    "tp": 1755,
+    "precision": 0.7234130255564716,
+    "recall": 0.8313595452392231,
+    "exact": 0.6122770199370409,
+    "cer": 0.054596241747079735
+  },
+  "passed": true,
+  "weights": {
+    "det.onnx": "dc2ec4f8ca6906f9d8017f1ed379c78c657b1d9d047b0e5fd6de916aab66159e",
+    "rec.onnx": "cb1e575be5f5bad23e48b7003c40dc9c27bfe9bb310155ca58cf08c05ad6fc12",
+    "ocr.pdparams": "6d30e05a9906a92f8a7a3621388454bb1b12b704400aa6d9adb8f4bfd4495148",
+    "det.pt": "9472407304e0dc240148b2abccf16fd5be9ce9d5648525f3b8d36b1444b6ee71"
+  },
+  "size_mb": 20.995858,
+  "export": [
+    "b19b8a6209ec41b0253bffcc8ef46cfd86934be4fbaaf15c695ba0c47e0c13c5",
+    "0824607f9007ceabbcb11dffef0e3b60f6041bf3459a3b57cc6b68706cc5f9fa"
+  ]
+}

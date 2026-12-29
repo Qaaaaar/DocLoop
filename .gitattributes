@@ -1,0 +1,7 @@
+# Keep byte-level hashes for training code, test lock and dataset manifests.
+* -text
+*.png binary
+*.jpg binary
+*.onnx binary
+*.pt binary
+*.pdparams binary

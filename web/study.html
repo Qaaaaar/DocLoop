@@ -1,0 +1,24 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>双条件标注计时</title>
+<style>*{box-sizing:border-box}body{background:#eaf2ee;color:#133731;font:15px/1.7 "Microsoft Yahei";margin:0}main{max-width:1230px;margin:0 auto;padding:18px;display:grid;grid-template-columns:1.6fr 1fr;gap:20px}section{padding:24px;background:white;border-radius:12px;align-self:start}canvas{max-height:92vh;max-width:100%;background:#dbe5df;cursor:crosshair;touch-action:none;display:block;margin:auto}button,input,select{border:1px solid #c5d7d1;background:white;font:inherit;border-radius:6px;padding:7px 10px;max-width:100%;margin:5px 3px}button{cursor:pointer}button:disabled{opacity:.4}a{color:#057064}.main{background:#057064;color:white}h2{margin:10px 0}#state{color:#006853;font-weight:bold}#err{color:#b25915}@media(max-width:760px){main{display:block}}</style>
+<main><div><canvas id="c"></canvas></div><section><a href="/">← 返回作业复核</a><h2>双条件标注计时</h2>
+<p>仅测算式框。两名标注员分别选 A、B，每人按顺序完成 12 页，轮流进行手工标注和预标注校正。开始前确认相同标注口径。每个算式连同答案画一个框。</p>
+<div><input id="person" placeholder="匿名编号" size=10 maxlength=24><select id="group"><option value="0">A 组</option><option value="1">B 组</option></select><select id="page"></select></div>
+<button class=main id="start">载入并开始</button><button id="submit" disabled>提交本页</button><div id="state">图像显示后自动计时</div>
+<p>拖动画框。单击已有框选中，拖动框内移动，拖右下角调整大小。点击“删除选中”可移除误框。提交后停止计时，系统用 IoU ≥ 0.5 一对一计算漏标率。</p>
+<button id="del">删除选中</button><button id="undo">撤销</button><div id="err"></div>
+<hr><h3>本机实测记录</h3><div id="summary"></div><p>每个编号、页面和条件只计第一次提交，误操作请换用新的匿名编号。未完成两组前不作时间结论。</p></section></main>
+<script>
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d');let a,im,boxes=[],sel=-1,drag,stack=[],start=0,id,timer;
+for(let j=0;j<12;j++)$('page').append(new Option('第 '+(j+1)+' 页',j));
+async function stats(){let h=await (await fetch('/api/study')).json();$('summary').textContent=h.map(r=>(r.mode=='pre'?'预标注':'手工')+' '+r.pages+' 页，平均 '+r.sec.toFixed(1)+' 秒，漏标 '+(100*r.miss).toFixed(2)+'%').join('。')||'暂无人工记录'}
+function render(){g.drawImage(im,0,0);boxes.forEach(([x,y,r,b],j)=>{g.lineWidth=c.width/380;g.strokeStyle=j==sel?'#ff9400':'#008d7c';g.strokeRect(x,y,r-x,b-y);if(j==sel){g.fillStyle='#ff9400';g.fillRect(r-6,b-6,12,12)}})}
+function save(){stack.push(structuredClone(boxes))}
+function pos(e){let r=c.getBoundingClientRect();return [Math.max(0,Math.min(c.width,(e.clientX-r.left)*c.width/r.width)),Math.max(0,Math.min(c.height,(e.clientY-r.top)*c.height/r.height))]}
+c.onpointerdown=e=>{if(!start)return;save();c.setPointerCapture(e.pointerId);let [x,y]=pos(e),p=boxes[sel];if(p&&Math.hypot(p[2]-x,p[3]-y)<16){drag=['size',p[0],p[1]];return}
+sel=boxes.findIndex(([l,t,r,b])=>x>=l&&x<=r&&y>=t&&y<=b);if(sel<0){sel=boxes.length;boxes.push([x,y,x,y]);drag=['size',x,y]}else drag=['move',x,y,...boxes[sel]];render()}
+c.onpointermove=e=>{if(!drag)return;let [x,y]=pos(e),[k,l,t,u,v,r,b]=drag;if(k=='size')boxes[sel]=[Math.min(l,x),Math.min(t,y),Math.max(l,x),Math.max(t,y)];else{let dx=Math.max(-u,Math.min(x-l,c.width-r)),dy=Math.max(-v,Math.min(y-t,c.height-b));boxes[sel]=[u+dx,v+dy,r+dx,b+dy]}render()};
+c.onpointerup=c.onpointercancel=()=>{if(!drag)return;drag=null;boxes=boxes.filter(([x,y,r,b])=>r-x>3&&b-y>3);render()}
+$('del').onclick=()=>{if(start&&sel>=0){save();boxes.splice(sel,1);sel=-1;render()}};$('undo').onclick=()=>{if(start&&stack.length){boxes=stack.pop();sel=-1;render()}};
+$('start').onclick=async()=>{id=$('person').value.trim();if(!id){$('err').textContent='请先输入匿名编号';return}$('err').textContent='';$('start').disabled=true;a=await(await fetch('/api/study/'+$('page').value+'?group='+$('group').value)).json();im=new Image();im.src='/sample/'+a.page;await im.decode();c.width=im.naturalWidth;c.height=im.naturalHeight;boxes=a.boxes.map(b=>b.xyxy);stack=[];sel=-1;render();start=performance.now();$('submit').disabled=false;timer=setInterval(()=>$('state').textContent=(a.mode=='manual'?'手工':'预标注')+' · '+boxes.length+' 框 · '+((performance.now()-start)/1000).toFixed(1)+' 秒',100)};
+$('submit').onclick=async()=>{let seconds=(performance.now()-start)/1000;start=0;clearInterval(timer);$('submit').disabled=true;let r=await(await fetch('/api/study',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...a,person:id,seconds,boxes})})).json();$('state').textContent='本页用时 '+seconds.toFixed(1)+' 秒，漏标 '+r.miss+' / '+r.n;$('start').disabled=false;$('page').selectedIndex=($('page').selectedIndex+1)%12;stats()};stats()
+</script></html>

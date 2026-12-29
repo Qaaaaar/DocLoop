@@ -1,0 +1,14 @@
+{
+  "description": "项目组在汇总时确认的计时事件。原始记录逐条保留。",
+  "events": [
+    {
+      "person": "A01",
+      "page": "236",
+      "mode": "pre",
+      "interrupted": true,
+      "elapsed_pause_seconds": null,
+      "source": "汇总时由小组成员确认有中断，实际暂停时长未记录。"
+    }
+  ],
+  "policy": "汇报全部计时，并在敏感性分析中移除有中断的整对页面。未估算或填补暂停时长。"
+}

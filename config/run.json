@@ -1,0 +1,9 @@
+{
+  "seed":20261222,"image":416,"cold":16,"rounds":3,
+  "pool_per_round":{"30":24,"45":16},"quota":{"30":10,"45":6},
+  "ocr_per_page":24, "det_steps":120, "det_batch":4, "det_lr":0.002,
+  "rec_steps":140, "rec_batch":32, "rec_lr":0.0003,
+  "conf":0.25, "nms":0.45, "ap_min_conf":0.01,
+  "gate":{"map":0.65,"exact":0.10,"max_mb":40},
+  "feedback_weights":[0.45,0.35,0.20]
+}
